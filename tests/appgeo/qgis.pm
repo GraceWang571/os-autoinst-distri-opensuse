@@ -14,8 +14,16 @@ sub run {
 
     ensure_installed('qgis');
 
-    my @tags = qw(qgis qgis-welcome);
+    my @tags = qw(qgis qgis-welcome authentication-required);
     x11_start_program('qgis', target_match => \@tags);
+
+    # QGIS accesses the GNOME keyring on startup. With autologin the login
+    # keyring is locked, so GNOME prompts to unlock it before showing QGIS.
+    if (match_has_tag('authentication-required')) {
+        type_password;
+        send_key 'ret';
+        assert_screen(\@tags);
+    }
 
     if (check_screen('qgis-welcome')) {
         # Close tip of day
