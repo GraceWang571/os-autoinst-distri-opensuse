@@ -108,6 +108,9 @@
       <li><a href="#is_ipxe_boot">is_ipxe_boot</a></li>
       <li><a href="#is_uefi_boot">is_uefi_boot</a></li>
       <li><a href="#is_usb_boot">is_usb_boot</a></li>
+      <li><a href="#is_systemd_boot">is_systemd_boot</a></li>
+      <li><a href="#is_esp_system">is_esp_system</a></li>
+      <li><a href="#find_esp_mount_point">find_esp_mount_point</a></li>
       <li><a href="#remove_efiboot_entry">remove_efiboot_entry</a></li>
       <li><a href="#empty_usb_disks">empty_usb_disks</a></li>
       <li><a href="#upload_y2logs">upload_y2logs</a></li>
@@ -280,6 +283,8 @@ remain: boolean
 <p><code>dumb_term</code> will default to <code>is_serial_terminal()</code>.</p>
 
 <p><code>retry_on_timeout</code> is the number of extra attempts after zypper timed out, it defaults to <code>0</code> (die on timeout). When set, zypper runs under <code>timeout -k 60</code> inside the SUT so the shell prompt is back after a timeout. Before the next attempt, <code>zypper_call</code> waits for <code>zypper</code> and <code>zypp-rpm</code> to exit (it never kills a running rpm transaction) and sets <code>ZYPP_LOCK_TIMEOUT</code> to 120 seconds unless already set. It dies after the last attempt. Best used for <code>ref</code>, <code>ar</code> and other short operations, not for long running commit phases. Ignored if <code>timeout</code> is not available on the SUT.</p>
+
+<p>On maintenance flavors (<code>FLAVOR</code> contains <code>-Updates</code>, <code>-Incidents</code> or <code>-Increments</code>), <code>zypper_call</code> retries exit codes 8, 105, 106, 139 and 141 up to 5 attempts in total and records a soft failure for each retry (poo#52319). These codes usually come from network problems. Exit code 4 is retried on every flavor; only flavors ending in <code>-Updates</code> or <code>-Incidents</code> record the soft failure.</p>
 
 <h2 id="zypper_enable_install_dvd">zypper_enable_install_dvd</h2>
 
@@ -856,6 +861,24 @@ script_finish_io(exitcode =&gt; [12]);</code></pre>
 <pre><code>is_usb_boot();</code></pre>
 
 <p>This will return <code>1</code> if the env variables suggest that it boots from USB.</p>
+
+<h2 id="is_systemd_boot">is_systemd_boot</h2>
+
+<pre><code>is_systemd_boot(dst_machine =&gt; &#39;fqdn or ip address&#39;)</code></pre>
+
+<p>Detect whether systemd-boot being used on system with &#39;bootctl status&#39; command. This subroutine only has one argument dst_machine which is the host on which operations will be performed.</p>
+
+<h2 id="is_esp_system">is_esp_system</h2>
+
+<pre><code>is_esp_system(dst_machine =&gt; &#39;fqdn or ip address&#39;)</code></pre>
+
+<p>Detect whether system has ESP(EFI System Partition). This subroutine only has one argument dst_machine which is the host on which operations will be performed.</p>
+
+<h2 id="find_esp_mount_point">find_esp_mount_point</h2>
+
+<pre><code>find_esp_mount_point()</code></pre>
+
+<p>Find out the physical partition to which ESP(EFI System Partition) is mounted. This subroutine only has one argument dst_machine which is the host on which operations will be performed.</p>
 
 <h2 id="remove_efiboot_entry">remove_efiboot_entry</h2>
 

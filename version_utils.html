@@ -75,6 +75,7 @@
       <li><a href="#is_bootloader_grub2">is_bootloader_grub2</a></li>
       <li><a href="#is_bootloader_sdboot">is_bootloader_sdboot</a></li>
       <li><a href="#is_bootloader_grub2_bls">is_bootloader_grub2_bls</a></li>
+      <li><a href="#is_migrating_from">is_migrating_from</a></li>
       <li><a href="#get_bootloader">get_bootloader</a></li>
       <li><a href="#get_default_bootloader">get_default_bootloader</a></li>
       <li><a href="#is_plasma6">is_plasma6</a></li>
@@ -83,9 +84,11 @@
       <li><a href="#is_quarterly_iso">is_quarterly_iso</a></li>
       <li><a href="#get_version_id">get_version_id</a></li>
       <li><a href="#has_selinux_by_default">has_selinux_by_default</a></li>
+      <li><a href="#has_selinux">has_selinux</a></li>
       <li><a href="#has_yast_by_default">has_yast_by_default</a></li>
       <li><a href="#has_yast">has_yast</a></li>
       <li><a href="#is_agama">is_agama</a></li>
+      <li><a href="#is_headless_installation">is_headless_installation</a></li>
       <li><a href="#is_ltss">is_ltss</a></li>
     </ul>
   </li>
@@ -377,6 +380,10 @@
 
 <p>Returns true if the SUT uses GRUB2-BLS as bootloader</p>
 
+<h2 id="is_migrating_from">is_migrating_from</h2>
+
+<p>Returns true if VERSION_UPGRADE_FROM set as expected version.</p>
+
 <h2 id="get_bootloader">get_bootloader</h2>
 
 <p>Returns the expected bootloader based on test variables can be grub2, grub2-bls or systemd-boot</p>
@@ -413,6 +420,12 @@
 
 <p>Returns true if the distro has SELinux as default MAC</p>
 
+<h2 id="has_selinux">has_selinux</h2>
+
+<pre><code>has_selinux;</code></pre>
+
+<p>Returns true if the system has SELinux enabled, will use <code>SECURITY_MAC</code> variable if defined, otherwise will use <code>SELINUX</code> variable or fall back to default value.</p>
+
 <h2 id="has_yast_by_default">has_yast_by_default</h2>
 
 <p>Returns true if the distribution is expected to pull YaST via patterns_base.</p>
@@ -424,6 +437,10 @@
 <h2 id="is_agama">is_agama</h2>
 
 <p>Check if agama installation is being used</p>
+
+<h2 id="is_headless_installation">is_headless_installation</h2>
+
+<p>Check if agama headless installation is being used</p>
 
 <h2 id="is_ltss">is_ltss</h2>
 
